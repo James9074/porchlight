@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--shell-->
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="boot" aria-hidden="true"><i class="h"></i><i class="c"></i><i class="a"></i><i class="b"></i><i class="t"></i></div>
+    <style>
+      #boot .h { inset: 0 0 auto; height: 49px; border-radius: 0; background: var(--surface); }
+      #boot .c { inset: 102px 0 auto; height: 470px; border-radius: 0 0 20px 20px; background: var(--surface); }
+      #boot .a { top: 132px; left: 17px; width: 174px; height: 40px; }
+      #boot .b { top: 184px; left: 17px; width: 196px; height: 14px; }
+      #boot .t { inset: auto 0 0; height: 58px; border-radius: 0; background: var(--surface); }
+      @media (min-width: 1024px) { #boot .h, #boot .t { display: none; } #boot .c { inset: 18px auto auto 268px; width: calc((100% - 268px) * .66); height: 560px; border-radius: 20px; } #boot .a { top: 100px; left: 294px; } #boot .b { top: 152px; left: 294px; } }
+    </style>
+    <noscript>Porchlight needs JavaScript.</noscript>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

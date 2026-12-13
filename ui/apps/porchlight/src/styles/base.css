@@ -1,0 +1,60 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+/* A computer shows everything a tenth smaller: room for two months side by side on a laptop. `layout.z` reads it back, lengths from the window go through --vw and --vh. 1020 is where the desktop layout starts (1133). */
+@media (hover: hover) and (pointer: fine) and (min-width: 1020px) { html { zoom: .9; } }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 450 1rem/1.35 var(--font); font-size: 1rem; letter-spacing: -.004em; font-feature-settings: 'tnum', 'kern'; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+@font-face { font-family: 'Porch Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 101%; }
+#app { height: 100%; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; font-feature-settings: inherit; text-rendering: inherit; }
+/* Controls start from the browser's own text-rendering (whole-pixel advances, which reads as letterspacing): inherit the page's. */
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; flex: none; }
+:focus { outline: none; }
+:focus-visible { outline: 2.5px solid var(--lamp-mark); outline-offset: 2px; border-radius: var(--r-s); }
+h1:focus-visible, h2[tabindex='-1']:focus-visible, h3[tabindex='-1']:focus-visible { outline: none; }
+::selection { background: var(--lamp-tint); color: var(--ink); }
+.sr { position: absolute; clip-path: inset(50%); white-space: nowrap; pointer-events: none; font-size: 11px; line-height: 1; }
+.num { font-feature-settings: 'tnum', 'kern'; white-space: nowrap; }
+/* The estimate mark: one size and weight, whatever it stands before. */
+.ap { font-weight: 480; font-size: max(.8em, 12px); margin-right: .06em; color: var(--ink-3); }
+/* Type roles. Sizes in rem so text zoom works. */
+.t-hero { font-size: clamp(2.375rem, 1.9rem + 2.6cqi, 3.5rem); font-weight: 650; letter-spacing: -.026em; line-height: 1; }
+.t-fig { font-size: 1.625rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.1; }
+.t-title { font-size: 1.5rem; font-weight: 680; letter-spacing: -.02em; line-height: 1.15; }
+.t-sec { font-size: 1.0625rem; font-weight: 680; letter-spacing: -.01em; line-height: 1.25; }
+.t-row { font-size: .9375rem; font-weight: 600; letter-spacing: -.008em; line-height: 1.3; }
+.t-meta { font-size: .8125rem; font-weight: 500; letter-spacing: -.004em; color: var(--ink-2); line-height: 1.35; }
+.t-axis { font-size: .75rem; font-weight: 550; fill: var(--ink-3); color: var(--ink-3); }
+.hide-sb { scrollbar-width: none; } .hide-sb::-webkit-scrollbar { display: none; }
+@media (pointer: fine) { .scroll { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; } }
+.scroll { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
+
+/* More contrast: every surface and control gets an edge. */
+@media (prefers-contrast: more) {
+  .body.card, .card, .grp.card, .questions .q, .panel > .card, .chip, div.seg[role='radiogroup'], .sw, .key, .pal, .detail, .btn.tonal { outline: 1px solid var(--line); outline-offset: -1px; }
+}
+/* Forced colors: state is drawn with system colors, since backgrounds and shadows are taken away. */
+@media (forced-colors: active) {
+  button, .chip, .tab, .key, .yes, .seg, input:not([type='checkbox']), textarea, .btn { border: 1px solid ButtonBorder; }
+  .me span { forced-color-adjust: none; } .sw2, .lg i, .key i, .sq, .fh dt i, .fh dt i.n { forced-color-adjust: none; }
+  .hit, .qh, .cover, .x, .tx button.hit, .cell, .day, .row, .tk button, .me { border: 0; }
+  .body.card, .card, .grp.card, .questions .q, .panel > .card, .hero, .toast, .pal, .detail, [role='dialog'] { border: 1px solid CanvasText; }
+  [aria-checked='true'], [aria-pressed='true'], [aria-selected='true'], .chip.on, .day.on, .hit.sel { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  .day.today .n, .cell.today .n, [aria-current='date'] { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  [aria-current='page'] .ic, .tab.on { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .thumb, .scrim { display: none; }
+  .always input, .item input[type='checkbox'] { opacity: 1 !important; position: static !important; inset: auto; width: 20px !important; height: 20px !important; appearance: auto; } .sw { display: none !important; }
+  .ub *, .strip .bar, .b, .part, .fl, .tr, .hm { forced-color-adjust: none; }
+  .sl .tr, .blocks .b { background: Canvas; outline: 1px solid CanvasText; }
+  .ub .fill, .fl, .b.done, .part, .bar.in, .strip .bar { background: CanvasText !important; }
+  .us, .hm { background: Highlight !important; box-shadow: none; }
+  .b.now { outline: 2px solid Highlight !important; }
+  svg { forced-color-adjust: none; color: CanvasText; } svg text { fill: CanvasText !important; } svg text.on { fill: Highlight !important; font-weight: 700; }
+  button svg, a svg { color: inherit; }
+  :focus-visible { outline: 3px solid Highlight; }
+}

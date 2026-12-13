@@ -1,0 +1,73 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{title}}</title>
+    <meta name="theme-color" content="{{light}}" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="{{dark}}" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="same-origin" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="{{title}}" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <style>
+      /* The base; the app's own styles come after it. The bottom inset is the app's (tab bar, sheets). */
+      :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); }
+      body { margin: 0; font: 14px system-ui, sans-serif; }
+      img { max-width: 100%; }
+      [hidden] { display: none !important; }
+      #boot-failed { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: {{light}}; color: #1c1c22; font: 15px/1.4 system-ui, sans-serif; }
+      #boot-failed b { font-size: 18px; }
+      #boot-failed p { margin: 0; opacity: .75; max-width: 32ch; }
+      #boot-failed nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+      #boot-failed nav > * { min-height: 44px; padding: 0 18px; display: inline-grid; place-items: center; border-radius: 12px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #boot-failed { background: {{dark}}; color: #f0eef4; } }
+      :root[data-theme='dark'] #boot-failed { background: {{dark}}; color: #f0eef4; }
+      /* Until the script has run: the ground and the first blocks of the page, in the app's own colours. */
+      #boot { display: none; }
+      #app:empty + #boot { display: block; position: fixed; inset: 0; top: env(safe-area-inset-top, 0px); overflow: hidden; background: var(--ground); }
+      #boot i { position: absolute; display: block; border-radius: 10px; background: var(--sunk); }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement, box = null, broken = false, waiting = false, timer = 0;
+        // The saved theme before the first paint (kit/theme.ts keeps it from there), and the browser bar with it.
+        try { var t = JSON.parse(localStorage.getItem('fm:theme') || 'null'); if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); } catch (e) {}
+        function bar() {
+          var own = root.getAttribute('data-theme'), m = document.querySelectorAll('meta[name="theme-color"]');
+          if (m.length > 1) { m[0].content = own === 'dark' ? '{{dark}}' : '{{light}}'; m[1].content = own === 'light' ? '{{light}}' : '{{dark}}'; }
+        }
+        bar(); new MutationObserver(bar).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        function up() { var a = document.getElementById('app'); return !!a && a.childElementCount > 0; }
+        // Nothing on screen: say so. Slow is not broken, and what comes late takes the place of the message.
+        function say() {
+          if (!document.body) { addEventListener('DOMContentLoaded', say); return; }
+          if (up()) return;
+          if (!box) {
+            box = document.createElement('div'); box.id = 'boot-failed'; box.setAttribute('role', 'alert');
+            box.innerHTML = '<b></b><p></p><nav><button type="button">Try again</button></nav>';
+            box.querySelector('button').onclick = function () { location.reload(); };
+            document.body.appendChild(box);
+            new MutationObserver(function (_, o) { if (up()) { o.disconnect(); clearTimeout(timer); box.remove(); } }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
+          }
+          box.querySelector('b').textContent = broken ? '{{title}} did not load' : 'Still loading {{title}}';
+          box.querySelector('p').textContent = navigator.onLine === false ? 'This device is offline.' : broken ? 'Something went wrong while opening it.' : 'The connection is slow.';
+        }
+        function soon() { if (waiting || up()) return; waiting = true; setTimeout(function () { waiting = false; broken = true; say(); }, 400); }
+        // A new version was deployed under an open tab, or while it loaded: its old pieces are gone, so load the new ones, once.
+        function again(ms) {
+          if (navigator.onLine === false) return false;
+          try { if (Date.now() - Number(sessionStorage.getItem('fm:reloaded') || 0) < 60000) return false; sessionStorage.setItem('fm:reloaded', String(Date.now())); } catch (x) { return false; }
+          setTimeout(function () { location.reload(); }, ms); return true;
+        }
+        addEventListener('error', function (e) {
+          var t = e.target, piece = t && t !== window && t.tagName;
+          if (piece === 'SCRIPT' && !up() && String(t.src).indexOf('/assets/') > 0 && again(2000)) return;
+          if (!piece || piece === 'SCRIPT' || (piece === 'LINK' && t.rel !== 'icon' && t.rel !== 'manifest')) soon();
+        }, true);
+        addEventListener('unhandledrejection', soon);
+        timer = setTimeout(say, 20000);
+        addEventListener('vite:preloadError', function (e) { if (again(0)) e.preventDefault(); });
+      })();
+    </script>

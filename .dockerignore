@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+*.db*
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/node_modules
+ui/dist
+ui/dist-demo
+backend/tests
+docs
+merchant_hints.json
+snapshot.json

@@ -1,0 +1,17 @@
+import type { components } from './openapi';
+type S = components['schemas'];
+export type Account = S['AccountOut']; export type Position = S['PositionOut']; export type AccountChange = S['AccountChangeOut'];
+export type NetWorthPoint = S['NetWorthPoint']; export type Activity = S['ActivityOut']; export type Stats = S['StatsResponse'];
+export type Connection = S['ConnectionOut']; export type Intraday = S['IntradayResponse']; export type Growth = S['GrowthResponse'];
+export type ManualAsset = S['ManualAssetOut'];
+export type LedgerRow = S['LedgerRowOut']; export type Ledger = S['LedgerResponse']; export type Net = S['NetResponse']; export type NetPeriod = S['NetPeriodOut'];
+export type RealSpending = S['RealSpendingResponse']; export type Burn = S['BurnRateResponse']; export type CashDrag = S['CashDragResponse'];
+export type YoY = S['YoYComparisonResponse']; export type CategoryTotal = S['CategoryTotalOut']; export type SfAccount = S['SimpleFINAccountOut'];
+export type SfTx = S['SimpleFINTransactionOut']; export type SfBalance = S['SimpleFINBalancePoint']; export type TopPurchases = S['TopPurchasesResponse'];
+export type CategoryRule = S['CategoryRuleOut']; export type FlowRule = S['FlowRuleOut']; export type FlowPreview = S['FlowRulePreviewResponse'];
+export type Subscription = S['SubscriptionOut']; export type Subscriptions = S['SubscriptionsResponse']; export type Bill = S['UpcomingBillOut']; export type Bills = S['UpcomingBillsResponse']; export type EndedBill = S['EndedBillOut'];
+export type Projection = S['ProjectionResponse']; export type ProjectionRequest = S['ProjectionRequest']; export type Quote = S['TickerQuoteOut']; export type TickerHistory = S['TickerHistoryOut'];
+export type IncomeForecast = S['IncomeForecastResponse']; export type DuplicateGroup = S['DuplicateAccountGroupOut'];
+export type Timeseries = S['CashflowTimeseriesResponse']; export type Cashflow = S['CashflowResponse'];
+export type Flow = 'income'|'investment_income'|'spending'|'fees'|'transfer'|'portfolio'|'unclassified';
+export type HistoryRange = '1d'|'7d'|'30d'|'6m';

@@ -1,0 +1,12 @@
+import './styles/font.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import { mount } from 'svelte';
+import { initTheme } from '@fm/kit';
+import App from './App.svelte';
+import { app } from './lib/app.svelte';
+document.documentElement.lang = 'en';
+initTheme();
+if (import.meta.env.DEV || import.meta.env.MODE === 'fixture') (window as unknown as { __app: typeof app }).__app = app;
+mount(App, { target: document.getElementById('app')! });
+void app.boot();

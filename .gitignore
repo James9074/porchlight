@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+node_modules/
+/ui/dist/
+/ui/dist-demo/
+
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Your data and your keys
+*.db
+*.db-*
+/data/
+.env
+.env.*
+!.env.example
+merchant_hints.json
+snapshot.json
+*.local.json
+*.local.md

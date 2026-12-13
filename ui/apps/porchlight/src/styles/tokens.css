@@ -1,0 +1,50 @@
+/* Porchlight tokens. Light on :root; dark twice: by the device, and by the theme chosen here. */
+:root {
+  --ground: #F2F0F5; --surface: #FFFFFF; --raised: #FFFFFF; --sunk: #F7F5FA; --press: #EBE7F0; --line: #E5E0EB; --line-2: #CDC5D5;
+  --ink: #1F1726; --ink-2: #5B5265; --ink-3: #6B6175;
+  --lamp: #F27A1A; --lamp-mark: #D95E04; --lamp-text: #B84505; --lamp-tint: #FDEBDC; --on-lamp: #23130A; --lamp-press: #E06C10;
+  --up: #17734A; --down: #AD1F48; --warn: #8A5200; --warn-tint: #FBEFD9;
+  --band: #E9E4EE; --band-2: #B3A9BD; --over: rgb(242 122 26 / .16); --thumb: #FFFFFF; --edge1: #FBFAFC; --edge2: #F8F6FA; --grid: #E9E4EE; --scrim: rgb(31 23 38 / .36);
+  --c-home: #3065CC; --c-food: #2A9754; --c-fun: #8044CB; --c-people: #D54141; --c-around: #008B9F; --c-travel: #C08A0C; --c-shopping: #BF327F; --c-health: #899A30; --c-money: #7A7085;
+  --i-home: #24509F; --i-food: #17693A; --i-fun: #6A32B0; --i-people: #B02B2F; --i-around: #006473; --i-travel: #7D5600; --i-shopping: #A32469; --i-health: #58651A; --i-money: #5B5265;
+  --tint: 13%;
+  --e1: 0 1px 2px rgb(31 23 38 / .05), 0 8px 24px -14px rgb(31 23 38 / .16);
+  --e2: 0 2px 6px rgb(31 23 38 / .07), 0 18px 48px -16px rgb(31 23 38 / .30);
+  --r-l: 20px; --r-m: 14px; --r-s: 10px;
+  --spring: linear(0, .012 1.2%, .05 2.6%, .202 6%, .63 15.2%, .793 19.6%, .92 24.4%, .974 27.4%, 1.012 30.6%, 1.03 34%, 1.034 37.2%, 1.026 43%, 1.006 53%, .998 60%, 1);
+  --ease: cubic-bezier(.22, .9, .28, 1); --t1: 120ms; --t2: 200ms; --t3: 320ms;
+  --font: 'Porch', 'Porch Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px)); --gut-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #16121B; --surface: #211B29; --raised: #2A2333; --sunk: #1C1723; --press: #322A3C; --line: #352D3F; --line-2: #514660;
+    --ink: #F4EFF8; --ink-2: #BDB3C7; --ink-3: #A99DB5;
+    --lamp: #FF9A4D; --lamp-mark: #FF9A4D; --lamp-text: #FFA866; --lamp-tint: #40291D; --on-lamp: #2A1407; --lamp-press: #FFAD6E;
+    --up: #5FCB93; --down: #FF8399; --warn: #F0BE63; --warn-tint: #382C1B;
+    --band: #322B3B; --band-2: #6F6480; --over: rgb(255 154 77 / .17); --thumb: #463B54; --edge1: #1D1724; --edge2: #1A151F; --grid: #2F2838; --scrim: rgb(6 4 9 / .62);
+    --c-home: #4D84EE; --c-food: #4AB26D; --c-fun: #9B61EA; --c-people: #EA5652; --c-around: #0F9EB4; --c-travel: #CA9113; --c-shopping: #CB3E89; --c-health: #93A53D; --c-money: #93889F;
+    --i-home: #94B6FF; --i-food: #7FD79C; --i-fun: #C7A2FF; --i-people: #FF9A94; --i-around: #62CDDF; --i-travel: #EBBB55; --i-shopping: #FF8FC5; --i-health: #BFCF6C; --i-money: #BDB3C7;
+    --tint: 20%;
+    --e1: none; --e2: 0 0 0 1px rgb(255 255 255 / .06), 0 24px 60px -12px rgb(0 0 0 / .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #16121B; --surface: #211B29; --raised: #2A2333; --sunk: #1C1723; --press: #322A3C; --line: #352D3F; --line-2: #514660;
+  --ink: #F4EFF8; --ink-2: #BDB3C7; --ink-3: #A99DB5;
+  --lamp: #FF9A4D; --lamp-mark: #FF9A4D; --lamp-text: #FFA866; --lamp-tint: #40291D; --on-lamp: #2A1407; --lamp-press: #FFAD6E;
+  --up: #5FCB93; --down: #FF8399; --warn: #F0BE63; --warn-tint: #382C1B;
+  --band: #322B3B; --band-2: #6F6480; --over: rgb(255 154 77 / .17); --thumb: #463B54; --edge1: #1D1724; --edge2: #1A151F; --grid: #2F2838; --scrim: rgb(6 4 9 / .62);
+  --c-home: #4D84EE; --c-food: #4AB26D; --c-fun: #9B61EA; --c-people: #EA5652; --c-around: #0F9EB4; --c-travel: #CA9113; --c-shopping: #CB3E89; --c-health: #93A53D; --c-money: #93889F;
+  --i-home: #94B6FF; --i-food: #7FD79C; --i-fun: #C7A2FF; --i-people: #FF9A94; --i-around: #62CDDF; --i-travel: #EBBB55; --i-shopping: #FF8FC5; --i-health: #BFCF6C; --i-money: #BDB3C7;
+  --tint: 20%;
+  --e1: none; --e2: 0 0 0 1px rgb(255 255 255 / .06), 0 24px 60px -12px rgb(0 0 0 / .7);
+  color-scheme: dark;
+}
+@media (prefers-contrast: more) {
+  :root { --ink-2: var(--ink); --ink-3: #3A3143; --line: #8A8095; --line-2: #6B6175; --grid: #A79DB2; --band: #D8D0E0; --band-2: #6B6175; --press: #DDD6E4; --lamp-text: #8F3400; --lamp-mark: #B84E00; --edge: 1px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink-2: #F4EFF8; --ink-3: #E4DCEC; --line: #A99DB5; --line-2: #BDB3C7; --grid: #6F6480; --band: #453B52; --band-2: #C9BFD3; --press: #3A3045; --thumb: #6F6480; --lamp-text: #FFC08F; --edge: 1px; } }
+@media (prefers-contrast: more) { :root[data-theme="dark"] { --ink-2: #F4EFF8; --ink-3: #E4DCEC; --line: #A99DB5; --line-2: #BDB3C7; --grid: #6F6480; --band: #453B52; --band-2: #C9BFD3; --press: #3A3045; --thumb: #6F6480; --lamp-text: #FFC08F; --edge: 1px; } }

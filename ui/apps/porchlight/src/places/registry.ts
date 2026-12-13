@@ -1,0 +1,25 @@
+/** Which component draws each place, page and detail. Packages replace the files, not this list. */
+import type { Component } from 'svelte';
+import type { Place, Page, DetailKind } from '../lib/nav.svelte';
+import Home from '../home/Home.svelte';
+import Transactions from './Transactions.svelte';
+import Spending from './Spending.svelte';
+import Recurring from './Recurring.svelte';
+import Accounts from './Accounts.svelte';
+import Category from './pages/Category.svelte';
+import Cashflow from './pages/Cashflow.svelte';
+import Account from './pages/Account.svelte';
+import Investments from './pages/Investments.svelte';
+import Plan from './pages/Plan.svelte';
+import Review from './pages/Review.svelte';
+import Rules from './pages/Rules.svelte';
+import Health from './pages/Health.svelte';
+import TxDetail from './details/TxDetail.svelte';
+import MerchantDetail from './details/MerchantDetail.svelte';
+import DayDetail from './details/DayDetail.svelte';
+import BillDetail from './details/BillDetail.svelte';
+import SubDetail from './details/SubDetail.svelte';
+export const PLACE_VIEWS: Record<Place, Component> = { home: Home, transactions: Transactions, spending: Spending, recurring: Recurring, accounts: Accounts };
+export const PAGE_VIEWS: Record<Page, Component<{ arg: string | null }>> = { category: Category, cashflow: Cashflow, account: Account, investments: Investments, plan: Plan, review: Review, rules: Rules, health: Health };
+export const DETAIL_VIEWS: Record<DetailKind, Component<{ arg: string }>> = { tx: TxDetail, merchant: MerchantDetail, day: DayDetail, bill: BillDetail, sub: SubDetail };
+export const DETAIL_TITLES: Record<DetailKind, string> = { tx: 'Transaction', merchant: 'Merchant', day: 'Day', bill: 'Bill', sub: 'Subscription' };

@@ -1,0 +1,19 @@
+services:
+  porchlight:
+    build: .
+    image: porchlight
+    restart: unless-stopped
+    ports:
+      # This machine only. Read "Before you open it up" in README.md before changing it.
+      - "${PORCHLIGHT_BIND:-127.0.0.1}:${PORCHLIGHT_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AUTH_ENABLED: ${AUTH_ENABLED:-false}
+      FINANCE_DB_PATH: ${FINANCE_DB_PATH:-/data/finance.db}
+    volumes:
+      - porchlight-data:/data
+
+volumes:
+  porchlight-data:
